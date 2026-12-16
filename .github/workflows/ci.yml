@@ -23,15 +23,15 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: "3.10"
 
       - name: Cache Hugging Face hub weights (pinned revisions)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/huggingface
           key: hf-cache-${{ env.HF_MODEL_REVISION }}-${{ env.CLIP_MODEL_REVISION }}
@@ -74,7 +74,7 @@ jobs:
           pytest -m gen_smoke --no-cov -q
 
       - name: Upload coverage artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage
@@ -89,9 +89,9 @@ jobs:
     # warning. See gg-portfolio's provenance.md wave 19 section.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
